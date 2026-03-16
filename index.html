@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Calculadora Lógica Profissional com suporte a Tabela-Verdade.">
+    <title>Calculadora Lógica</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <div class="background-blobs">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <div class="container">
+        <header class="app-header">
+            <div class="logo-container">
+                <i class="fa-solid fa-calculator logo-icon"></i>
+                <h1>Calculadora <span>Lógica</span></h1>
+            </div>
+            <p class="subtitle">Cálculo Proposicional - Princípio da Não Contradição o e Terceiro Excluído</p>
+        </header>
+
+        <main class="main-content">
+            <section class="calculator-section glass-panel">
+                <div class="display-container">
+                    <input type="text" id="calc-display" class="calc-display" readonly
+                        placeholder="Insira uma proposição lógica..." value="">
+                    <input type="text" id="calc-error" class="calc-error" readonly value="" tabindex="-1">
+                </div>
+
+                <div class="keypad">
+                    <!-- Variáveis -->
+                    <div class="key-group variables-group">
+                        <button class="key key-var" onclick="inserirCaracter('P')">P</button>
+                        <button class="key key-var" onclick="inserirCaracter('Q')">Q</button>
+                        <button class="key key-var" onclick="inserirCaracter('R')">R</button>
+                        <button class="key key-var" onclick="inserirCaracter('S')">S</button>
+                    </div>
+
+                    <!-- Operadores Lógicos -->
+                    <div class="key-group operators-group">
+                        <button class="key key-op" onclick="inserirCaracter('~')" title="Negação (NÃO)">~</button>
+                        <button class="key key-op" onclick="inserirCaracter('∧')" title="Conjunção (E)">∧</button>
+                        <button class="key key-op" onclick="inserirCaracter('∨')" title="Disjunção (OU)">∨</button>
+                        <button class="key key-op" onclick="inserirCaracter('⊕')"
+                            title="Disjunção Exclusiva (OU EXCLUSIVO)">⊕</button>
+                        <button class="key key-op span-2" onclick="inserirCaracter('→')"
+                            title="Condicional (SE... ENTÃO)">→</button>
+                        <button class="key key-op span-2" onclick="inserirCaracter('↔')"
+                            title="Bicondicional (SE E SOMENTE SE)">↔</button>
+                    </div>
+
+                    <!-- Controle -->
+                    <div class="key-group controls-group">
+                        <button class="key key-ctrl" onclick="inserirCaracter('(')">(</button>
+                        <button class="key key-ctrl" onclick="inserirCaracter(')')">)</button>
+                        <button class="key key-action key-backspace" onclick="apagarUltimo()"
+                            title="Apagar último caractere"><i class="fa-solid fa-delete-left"></i></button>
+                        <button class="key key-action key-clear" onclick="limparVisor()" title="Limpar tudo">C</button>
+                    </div>
+
+                    <!-- Calcular -->
+                    <div class="key-group submit-group">
+                        <button class="key key-submit" onclick="gerarTabelaVerdade()">
+                            <span>Gerar Tabela-Verdade</span>
+                            <i class="fa-solid fa-table"></i>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <section class="results-section glass-panel" id="results-section" style="display: none;">
+                <div class="results-header">
+                    <h2>Tabela-Verdade</h2>
+                    <button class="icon-btn" onclick="fecharResultados()" title="Fechar Tabela"><i
+                            class="fa-solid fa-xmark"></i></button>
+                </div>
+                <div class="table-container">
+                    <table id="truth-table" class="truth-table">
+                        <!-- Tabela será gerada via JavaScript -->
+                    </table>
+                </div>
+                <div class="results-summary" id="results-summary">
+                    <!-- Resumo (Tautologia, Contradição, Contingência) -->
+                </div>
+            </section>
+        </main>
+
+        <footer class="app-footer">
+            <p>Baseado nos princípios fundamentais da Lógica Matemática</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
