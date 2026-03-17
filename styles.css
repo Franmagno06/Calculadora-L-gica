@@ -251,7 +251,32 @@ body {
     gap: 0.75rem;
 }
 
-.variables-group,
+.variables-group {
+    grid-template-columns: repeat(6, 1fr);
+    max-height: 160px;
+    overflow-y: auto;
+    padding-right: 4px;
+}
+
+.variables-group::-webkit-scrollbar {
+    width: 4px;
+}
+
+.variables-group::-webkit-scrollbar-track {
+    background: rgba(0,0,0,0.2);
+    border-radius: 4px;
+}
+
+.variables-group::-webkit-scrollbar-thumb {
+    background: rgba(59, 130, 246, 0.4);
+    border-radius: 4px;
+}
+
+.variables-group .key {
+    padding: 0.65rem 0;
+    font-size: 1rem;
+}
+
 .operators-group,
 .controls-group {
     grid-template-columns: repeat(4, 1fr);

@@ -282,7 +282,7 @@ document.addEventListener('keydown', (e) => {
     // Evita conflitos com inputs (a tecla pressionada vai sem minúscula sempre ser maiúscula)
     const teclaOnda = e.key.toUpperCase();
 
-    if (['P', 'Q', 'R', 'S'].includes(teclaOnda)) inserirCaracter(teclaOnda);
+    if (/^[A-Z]$/.test(teclaOnda)) inserirCaracter(teclaOnda);
     else if (teclaOnda === '&') inserirCaracter('∧');
     else if (teclaOnda === '|') inserirCaracter('∨');
     else if (teclaOnda === '!') inserirCaracter('~');
